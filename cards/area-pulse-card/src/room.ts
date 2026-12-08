@@ -237,7 +237,7 @@ export function buildRoom(hass: HomeAssistant, config: AreaPulseCardConfig, inde
       attention[id] = "unavailable";
       continue;
     }
-    if (domain === "binary_sensor" && s.state === "on" && alertClasses.has(deviceClass(s) ?? "")) {
+    if ((domain === "binary_sensor" || domain === "alert2") && s.state === "on" && alertClasses.has(deviceClass(s) ?? "")) {
       alerts.push(id);
       attention[id] = "alert";
       continue;

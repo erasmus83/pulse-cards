@@ -113,7 +113,7 @@ export interface Group {
 function binaryClasses(hass: HomeAssistant, ids: string[], classes: string[]): string[] {
   return ids.filter((id) => {
     const s = hass.states[id];
-    return domainOf(id) === "binary_sensor" && !!s && classes.includes(dc(s) ?? "");
+    return ["binary_sensor", "alert2"].includes(domainOf(id)) && !!s && classes.includes(dc(s) ?? "");
   });
 }
 
