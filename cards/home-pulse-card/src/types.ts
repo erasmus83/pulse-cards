@@ -238,6 +238,8 @@ export interface HomePulseCardConfig {
   pulse?: PulseId[];
   /** Show groups with nothing active, greyed out (default false: only what needs attention). */
   show_inactive?: boolean;
+  /** Pulse chips show only the count next to the icon ("4" instead of "4 lights on"); the full text stays as the tooltip. */
+  chip_counts?: boolean;
   alert_classes?: string[];
   battery_threshold?: number;
   exclude_entities?: string[];

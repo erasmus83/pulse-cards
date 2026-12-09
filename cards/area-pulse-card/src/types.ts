@@ -183,6 +183,8 @@ export interface AreaPulseCardConfig {
   layout?: "default" | "compact";
   show_picture?: boolean;
   show_inactive?: boolean;
+  /** Status chips show only the count next to the icon ("2" instead of "2 lights on"); the full text stays as the tooltip. Climate keeps its text, motion shows its icon alone. */
+  chip_counts?: boolean;
   /** Tapping the card header opens the room popup (default true). A `tap_action` takes over when set. */
   room_popup?: boolean;
   /** Cards for the popups' controls instead of the default tile, by domain or by entity (issue #31). */

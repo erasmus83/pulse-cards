@@ -1137,15 +1137,17 @@ function e(e,t,o,i){var n,a=arguments.length,s=a<3?t:null===i?i=Object.getOwnPro
         ${n.length?F`<div class="chips">${n}</div>`:B}
         ${a.length?F`<div class="chips">${a}</div>`:B}
       </div>
-    `}get _calmChips(){return"category"!==this._config?.chip_colors}_groupChip(e){const t=_o[e.id],o=e.active.length>0,i=this._calmChips;let n=i?uo[function(e){switch(e){case"alerts":case"batteries":case"locks":return"bad";case"doors":case"windows":return"warn";case"lights":return"on";default:return""}}(e.id)]:t.color,a=o?t.icon:t.iconOff,s=this._groupLabel(e);if("climate"===e.id){const t=this.hass.states[e.active[0]??e.entities[0]],o=String(t?.attributes.hvac_action??("off"===t?.state?"off":"idle"));"cooling"===o?(i||(n="var(--apc-blue)"),a="mdi:snowflake"):"heating"===o?a="mdi:fire":"drying"===o?(i||(n="var(--apc-amber)"),a="mdi:water-percent"):"fan"===o&&(i||(n="var(--apc-light-blue)"),a="mdi:fan"),s=this._climateLabel(t,o)}return F`
+    `}get _calmChips(){return"category"!==this._config?.chip_colors}_groupChip(e){const t=_o[e.id],o=e.active.length>0,i=this._calmChips;let n=i?uo[function(e){switch(e){case"alerts":case"batteries":case"locks":return"bad";case"doors":case"windows":return"warn";case"lights":return"on";default:return""}}(e.id)]:t.color,a=o?t.icon:t.iconOff,s=this._groupLabel(e);if("climate"===e.id){const t=this.hass.states[e.active[0]??e.entities[0]],o=String(t?.attributes.hvac_action??("off"===t?.state?"off":"idle"));"cooling"===o?(i||(n="var(--apc-blue)"),a="mdi:snowflake"):"heating"===o?a="mdi:fire":"drying"===o?(i||(n="var(--apc-amber)"),a="mdi:water-percent"):"fan"===o&&(i||(n="var(--apc-light-blue)"),a="mdi:fan"),s=this._climateLabel(t,o)}const r=e.active.length,c=!0!==this._config?.chip_counts||"climate"===e.id?s:"motion"===e.id||0===r?"":String(r);return F`
       <button
         class=${ge({chip:!0,active:o,calm:i,selected:this._popup===e.id})}
         style=${xe({"--c":n})}
         aria-haspopup=${e.entities.length>1?"dialog":B}
+        title=${s}
+        aria-label=${s}
         @click=${()=>this._chipClick(e)}
       >
         <ha-icon .icon=${a}></ha-icon>
-        <span class="label">${s}</span>
+        ${c?F`<span class="label">${c}</span>`:B}
       </button>
     `}_groupLabel(e){const t=this.hass,o=e.active.length,i=(e,i,n)=>0===o?nt(t,n):nt(t,1===o?e:i,{n:o});switch(e.id){case"motion":return nt(t,o?"motion":"no_motion");case"doors":return i("door_open","doors_open","doors_closed");case"windows":return i("window_open","windows_open","windows_closed");case"covers":return i("cover_open","covers_open_n","covers_closed");case"locks":return i("lock_unlocked","lock_unlocked","locks_locked");case"lights":return i("light_on","lights_on_n","lights_off_all");case"fans":return i("fan_on","fans_on_n","fans_off_all");case"switches":return i("switch_on","switches_on_n","switches_off_all");case"media":{if(!o)return nt(t,"media_idle");const i=t.states[e.active[0]].attributes.media_title;return 1===o&&i?i:nt(t,"media_playing")}case"alerts":return 1===o?nt(t,"alert"):nt(t,"alerts_n",{n:o});case"batteries":return nt(t,1===o?"battery_low":"batteries_low",{n:o});default:return""}}_climateLabel(e,t){const o=this.hass;if(!e)return"";const i=`climate_${t}`,n=["heating","cooling","drying","fan","idle","off"].includes(t)?nt(o,i):this._formatState(e),a=e.attributes.temperature,s=e.attributes.target_temp_low,r=e.attributes.target_temp_high;return"off"===e.state?n:"number"==typeof a?`${n} · ${this._num(a,1)}°`:"number"==typeof s&&"number"==typeof r?`${n} · ${this._num(s,0)}–${this._num(r,0)}°`:n}_renderActions(e){return F`
       <div class=${ge({actions:!0,dense:e.length>=4})}>
@@ -2673,14 +2675,16 @@ function e(e,t,o,i){var n,a=arguments.length,s=a<3?t:null===i?i=Object.getOwnPro
           </div>
         </div>
       </div>
-    `}_renderPulseChip(e){const t=Wi[e.id],o=e.active.length,i=this._t(0===o?t.keys[2]:1===o?t.keys[0]:t.keys[1],{n:o});return F`
+    `}_renderPulseChip(e){const t=Wi[e.id],o=e.active.length,i=this._t(0===o?t.keys[2]:1===o?t.keys[0]:t.keys[1],{n:o}),n=!0===this._config.chip_counts?o>0?String(o):"":i;return F`
       <button
         class=${ge({chip:!0,active:o>0,idle:0===o})}
         style=${xe({"--c":Bi[qo(e.id)]})}
+        title=${i}
+        aria-label=${i}
         @click=${()=>this._groupClick(e)}
       >
         <ha-icon .icon=${o?t.icon:t.iconOff}></ha-icon>
-        <span class="label">${i}</span>
+        ${n?F`<span class="label">${n}</span>`:B}
       </button>
     `}_groupColor(e){const t=qo(e);return t?Bi[t]:"var(--hpc-accent)"}_renderShortcuts(e){const t=this._config,o=t.shortcuts??[];if(!o.length)return B;const i=Math.min(8,Math.max(1,Math.round(t.columns??4)));let n=0;return F`
       <div class="shortcuts">

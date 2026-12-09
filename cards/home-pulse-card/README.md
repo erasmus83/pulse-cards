@@ -105,6 +105,7 @@ alarm_modes: [arm_home, arm_away, arm_night]   # buttons of the opt-in alarm blo
 
 pulse: [alerts, lights, doors, windows, locks, media, climate, batteries]   # opt-in block
 show_inactive: false
+chip_counts: false          # true: icon and number only ("4" instead of "4 lights on")
 nudges: true
 battery_threshold: 20
 exclude_entities: [light.christmas_tree]
@@ -177,6 +178,7 @@ shortcuts:
 | `alarm_modes` | `[arm_home, arm_away]` | Arm buttons of the `alarm` block while disarmed: `arm_home`, `arm_away`, `arm_night`, `arm_vacation`, `arm_custom_bypass`. Modes the panel doesn't support are skipped. |
 | `pulse` | `[alerts, lights, doors, windows, locks, media, climate, batteries]` | Groups of the opt-in `pulse` block, in order. Also available: `covers`, `fans`, `switches`. |
 | `show_inactive` | `false` | Show groups with nothing active ("Doors closed", "Locked"). |
+| `chip_counts` | `false` | Pulse chips show the icon and the number only ("4" instead of "4 lights on"); the full text stays as the tooltip. Inactive chips show the icon alone. |
 | `alert_classes` | moisture, smoke, gas, carbon_monoxide, safety, problem, tamper | Binary sensor device classes that raise the red alert line. |
 | `battery_threshold` | `20` | A battery at or below this % counts as low. |
 | `exclude_entities` | – | Entities the pulse ignores. |

@@ -632,15 +632,24 @@ export class AreaPulseCard extends LitElement {
       label = this._climateLabel(s, action);
     }
 
+    // chip_counts: the number alone beside the icon; climate keeps its text (a set point, not a count),
+    // motion and inactive chips show the icon alone. The full text stays as tooltip and accessible name.
+    const n = group.active.length;
+    const shown = this._config?.chip_counts !== true || group.id === "climate"
+      ? label
+      : group.id === "motion" || n === 0 ? "" : String(n);
+
     return html`
       <button
         class=${classMap({ chip: true, active, calm, selected: this._popup === group.id })}
         style=${styleMap({ "--c": color })}
         aria-haspopup=${group.entities.length > 1 ? "dialog" : nothing}
+        title=${label}
+        aria-label=${label}
         @click=${() => this._chipClick(group)}
       >
         <ha-icon .icon=${icon}></ha-icon>
-        <span class="label">${label}</span>
+        ${shown ? html`<span class="label">${shown}</span>` : nothing}
       </button>
     `;
   }

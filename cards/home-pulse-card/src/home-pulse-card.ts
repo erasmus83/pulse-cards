@@ -761,14 +761,18 @@ export class HomePulseCard extends LitElement {
     const meta = PULSE_META[g.id];
     const n = g.active.length;
     const label = this._t(n === 0 ? meta.keys[2] : n === 1 ? meta.keys[0] : meta.keys[1], { n });
+    // chip_counts: the number alone beside the icon; the sentence stays as tooltip and accessible name.
+    const shown = this._config!.chip_counts === true ? (n > 0 ? String(n) : "") : label;
     return html`
       <button
         class=${classMap({ chip: true, active: n > 0, idle: n === 0 })}
         style=${styleMap({ "--c": TONE_COLOR[pulseTone(g.id)] })}
+        title=${label}
+        aria-label=${label}
         @click=${() => this._groupClick(g)}
       >
         <ha-icon .icon=${n ? meta.icon : meta.iconOff}></ha-icon>
-        <span class="label">${label}</span>
+        ${shown ? html`<span class="label">${shown}</span>` : nothing}
       </button>
     `;
   }

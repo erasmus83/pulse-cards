@@ -56,6 +56,7 @@ color: light-blue            # HA colour token or any CSS colour
 layout: default              # default | compact
 show_picture: true
 show_inactive: false         # also show "Windows closed", "Lights off", ...
+chip_counts: false           # true: icon and number only ("2" instead of "2 lights on")
 chip_colors: state           # state | category (one colour per kind of device)
 max_chips: 3                 # chips on the face, the rest behind "+N"; 0 = all
 main_light: light.living_room_ceiling   # optional; auto-detected
@@ -104,6 +105,7 @@ actions:
 | `room_popup` | bool | `true` | Tapping the card header opens the [room popup](#room-popup). Set `false` to turn it off. A `tap_action` you configure always wins. |
 | `popup_cards` | map | — | Other cards for the controls in the popups, by `domains` and/or `entities`, instead of the default tile. YAML only. See [Choosing the cards in the popups](#choosing-the-cards-in-the-popups). |
 | `show_inactive` | bool | `false` | Show groups with nothing active ("Doors closed"). With the chip cap they only fill places nothing active needs, and never count towards "+N". |
+| `chip_counts` | bool | `false` | Chips show the icon and the number only ("2" instead of "2 lights on"); the full text stays as the tooltip. Climate keeps its text (it is a set point, not a count); motion and inactive chips show the icon alone. |
 | `chip_colors` | `state` \| `category` | `state` | `state`: neutral chips, colour only on the icon of what needs a look (open: orange), problems (alerts, low battery, unlocked: red) and lights (gold). The room popup's section icons follow suit: neutral, red for "Needs attention". `category`: one colour per kind of device, with tinted text and background, and coloured section icons (the original look). |
 | `max_chips` | number | `3` | Chips on the card face. The most important active ones win (problems, open, lights, climate, media, the rest) and a "+N" chip opens the room popup; one chip over the cap is shown instead of "+1". `0` shows every chip in the order of `groups`, in two rows (`top_groups`). Without the room popup every chip is shown. |
 | `main_light` | entity | auto | Light the area icon toggles and whose colour tints the icon and glow. Can also be a `switch` or `input_boolean`, for lights on a relay: it then glows in the theme's "on" colour. Only lights are ever auto-detected. |
