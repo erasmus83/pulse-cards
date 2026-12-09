@@ -110,6 +110,24 @@ test("exclude_entities and alert_classes are respected", () => {
   assert.deepEqual(idx.alerts, []);
 });
 
+test("alert2 entities count as alerts by their device class", () => {
+  const hass = fixture();
+  const add = (entity_id, state, attributes) => {
+    hass.states[entity_id] = { entity_id, state, attributes, last_changed: "", last_updated: "" };
+  };
+  add("alert2.freezer_door", "on", { friendly_name: "Freezer door", device_class: "problem" });
+  add("alert2.quiet_one", "off", { friendly_name: "Quiet one", device_class: "problem" });
+  add("alert2.no_class", "on", { friendly_name: "No class" });
+  const idx = indexHome(hass, {});
+  assert.ok(idx.alerts.includes("alert2.freezer_door"));
+  assert.ok(idx.alerts.includes("alert2.quiet_one"));
+  assert.ok(!idx.alerts.includes("alert2.no_class"));
+  const alerts = pulseGroups(hass, { pulse: ["alerts"] }, idx).find((g) => g.id === "alerts");
+  assert.ok(alerts.active.includes("alert2.freezer_door"));
+  assert.ok(!alerts.active.includes("alert2.quiet_one"));
+  assert.deepEqual(indexHome(hass, { alert_classes: ["smoke"] }).alerts.filter((id) => id.startsWith("alert2.")), []);
+});
+
 test("pulse groups count what is active and drop empty groups", () => {
   const hass = fixture();
   const groups = pulseGroups(hass, {}, indexHome(hass, {}));

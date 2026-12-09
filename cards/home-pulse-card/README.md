@@ -179,7 +179,7 @@ shortcuts:
 | `pulse` | `[alerts, lights, doors, windows, locks, media, climate, batteries]` | Groups of the opt-in `pulse` block, in order. Also available: `covers`, `fans`, `switches`. |
 | `show_inactive` | `false` | Show groups with nothing active ("Doors closed", "Locked"). |
 | `chip_counts` | `false` | Pulse chips show the icon and the number only ("4" instead of "4 lights on"); the full text stays as the tooltip. Inactive chips show the icon alone. |
-| `alert_classes` | moisture, smoke, gas, carbon_monoxide, safety, problem, tamper | Binary sensor device classes that raise the red alert line. |
+| `alert_classes` | moisture, smoke, gas, carbon_monoxide, safety, problem, tamper | Binary sensor device classes that raise the red alert line. [Alert2](https://github.com/redstone99/hass-alert2) entities count too, by their device class (`problem`). |
 | `battery_threshold` | `20` | A battery at or below this % counts as low. |
 | `exclude_entities` | – | Entities the pulse ignores. |
 | `label_filter` | – | Count only entities that carry (or lack) Home Assistant labels, in the pulse, the alerts, the "Nobody's home" hints and the shortcut badges. Same keys as Area Pulse Card: `include`, `exclude` (always wins), `match` (`any`/`all`), `from_device` (default `true`, so a label on a device covers its entities). Label names or IDs. |

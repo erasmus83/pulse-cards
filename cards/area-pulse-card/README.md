@@ -121,7 +121,7 @@ actions:
 | `mode_default` | string | none | The option that means "normal": it gets no button, a second tap on the lit mode selects it, and while it is current no mode is lit. |
 | `groups` | list | all | Which status chips to show, in order: `alerts`, `motion`, `doors`, `windows`, `climate`, `lights`, `switches`, `fans`, `covers`, `locks`, `media`, `batteries`. |
 | `top_groups` | list | `motion, doors, windows` | With `max_chips: 0`: groups placed in the first chip row; every other group goes in the second row. |
-| `alert_classes` | list | `moisture, smoke, gas, carbon_monoxide, safety, problem, tamper` | Binary-sensor device classes treated as alerts. |
+| `alert_classes` | list | `moisture, smoke, gas, carbon_monoxide, safety, problem, tamper` | Binary-sensor device classes treated as alerts. [Alert2](https://github.com/redstone99/hass-alert2) entities count too, by their device class (`problem`). |
 | `presence_entities` | list | auto | Force which entities define presence (e.g. a template or `input_boolean`). |
 | `exclude_entities` | list | `[]` | Ignore these entities everywhere. |
 | `label_filter` | map | none | Only show entities (or devices) carrying certain Home Assistant labels. See [Filtering by labels](#filtering-by-labels). |

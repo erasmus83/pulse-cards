@@ -170,6 +170,10 @@ export function indexHome(
         else if (cls === "door" || cls === "garage_door" || cls === "opening") out.doors.push(id);
         else if (cls && alertClasses.has(cls)) out.alerts.push(id);
         break;
+      // Alert2 entities report device_class "problem" and state "on" while firing, like a problem binary sensor.
+      case "alert2":
+        if (cls && alertClasses.has(cls)) out.alerts.push(id);
+        break;
     }
   }
   for (const id of PULSE_IDS) out[id].sort(byName(hass));
